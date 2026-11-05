@@ -224,6 +224,14 @@ static void add_default_tune_to_music_queue(void) {
             music_queue[w].beats[3].chord_type = 1;
             music_queue[w].beats[3].bass_note = 3;
         }
+         
+        // XXX For testing a lot of bars have changes in the middle too
+        // (Note these won't do anything if the chord is already G)
+        // else if (w % 2 == 0) {
+        //     music_queue[w].beats[3].chord_root = 8;
+        //     music_queue[w].beats[3].chord_type = 1;
+        //     music_queue[w].beats[3].bass_note = 8;
+        // }
     }
 }
 
@@ -716,10 +724,11 @@ void app_main(void) {
             uint8_t beat_msg[6];
             beat_msg[0] = 240 + 6;  // Starting delimiter and length;
             beat_msg[1] = 0x02; // Beat message type: regular beat update
-            beat_msg[2] = 128 + (working_bar >> 8);  // High byte of bar number
-            beat_msg[3] = working_bar & 0xFF;  // Low byte of bar number
-            beat_msg[4] = currentChordRoot << 4 | currentBassNote;
-            beat_msg[5] = currentChordType;
+            beat_msg[2] = working_beat;
+            beat_msg[3] = currentChordRoot << 4 | currentBassNote;
+            beat_msg[4] = currentChordType;
+            beat_msg[5] = currentDynamic << 4 | currentLegato;
+            // ESP_LOGI(TAG, "Beat data: %d, %d, %d, %d, %d, %d", beat_msg[0], beat_msg[1], beat_msg[2], beat_msg[3], beat_msg[4], beat_msg[5]);
 
             uart_send_bytes(beat_msg, sizeof(beat_msg));
             vTaskDelay(pdMS_TO_TICKS(10));
