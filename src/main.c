@@ -178,7 +178,7 @@ static void add_default_tune_to_music_queue(void) {
         music_queue[u].tempo = 60;  // Default tempo
         music_queue[u].time_sig_numerator = 6;  // Default time signature numerator
         music_queue[u].time_sig_denominator = 8;  // Default time signature denominator
-        music_queue[u].key = 7;  // Default key (G)
+        music_queue[u].key = 8;  // Default key (G)
         music_queue[u].key_type = 0;  // Default key type (major)
 
         for (uint32_t v = 0; v < 16; v++) {
@@ -741,7 +741,7 @@ void app_main(void) {
             uint8_t sync_msg[11];
             sync_msg[0] = 240 + 11;  // Starting delimiter and length;
             sync_msg[1] = 0x00; // Sync message type: regular bar sync
-            sync_msg[2] = 128 + (working_bar >> 8);  // High byte of bar number
+            sync_msg[2] = (working_bar >> 8);  // High byte of bar number
             sync_msg[3] = working_bar & 0xFF;  // Low byte of bar number
             sync_msg[4] = music_queue[working_bar % MUSIC_QUEUE_SIZE].tempo;
             sync_msg[5] = music_queue[working_bar % MUSIC_QUEUE_SIZE].time_sig_numerator;
